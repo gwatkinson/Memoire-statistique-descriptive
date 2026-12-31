@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ess_education_family",
+  "source_file": "code_memoire.sas",
+  "source_blob_sha": "9b339f1eb96561bba3398a9e308c51ae2838dce9",
+  "source_commit": "8e7c9fff1fc41db11bf668d0f5a63e873fa9f1dc",
+  "notes": "Whole analysis from code_memoire.sas (recodes, GCHART, FREQ CHISQ, UNIVARIATE, CORR); the SPSS PROC IMPORT and permanent LIBNAME copy are replaced by a mock ESS-style table in autoexec.sas; file re-encoded cp1252 to UTF-8."
+}

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-31T07:02:56.613154Z",
+  "_captured_run_id": "r_0661e3c16f044fffa0e5cad30262b0cd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 90 observations read from the data set WORK.ESS.",
+    "NOTE: There were 90 observations read from the data set WORK.ESS2.",
+    "NOTE: There were 90 observations read from the data set WORK.ESS2."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

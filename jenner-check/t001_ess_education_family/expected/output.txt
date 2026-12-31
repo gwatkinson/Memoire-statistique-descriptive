@@ -1,0 +1,478 @@
+       Mesure de l’association entre le niveau d’études et le statut marital pour lesindividus de plus de 26 ans       1
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                   The FREQ Procedure
+
+                                              Table of edperso by marital
+
+                                          edperso     marital
+
+                                          Frequency |
+                                          Percent   |
+                                          Row Pct   |
+                                          Col Pct   |Célibata|Non Céli|  Total
+                                                    |ire     |bataire |
+                                          ----------+--------+--------+
+                                              Brevet|  4.109 | 11.733 | 15.842
+                                                    |   4.35 |  12.43 |  16.78
+                                                    |  25.94 |  74.06 |
+                                                    |  19.22 |  16.07 |
+                                          ----------+--------+--------+
+                                             BAC    |  6.255 | 13.491 | 19.746
+                                                    |   6.63 |  14.29 |  20.92
+                                                    |  31.68 |  68.32 |
+                                                    |  29.25 |  18.47 |
+                                          ----------+--------+--------+
+                                            Licence |  7.834 | 28.027 | 35.861
+                                                    |   8.30 |  29.69 |  37.98
+                                                    |  21.85 |  78.15 |
+                                                    |  36.63 |  38.38 |
+                                          ----------+--------+--------+
+                                           Master   |  3.186 | 15.996 | 19.182
+                                                    |   3.37 |  16.94 |  20.32
+                                                    |  16.61 |  83.39 |
+                                                    |  14.90 |  21.90 |
+                                          ----------+--------+--------+
+                                          Doctorat  |      0 |  3.778 |  3.778
+                                                    |   0.00 |   4.00 |   4.00
+                                                    |   0.00 | 100.00 |
+                                                    |   0.00 |   5.17 |
+                                          ----------+--------+--------+
+                                          Total       21.384   73.025   94.409
+                                                       22.65    77.35   100.00
+
+                                       Statistics for Table of edperso by marital
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      2.5352    0.6383
+                                 Likelihood Ratio Chi-Square    4      3.3256    0.5049
+                                 Mantel-Haenszel Chi-Square     1      1.6503    0.1989
+                                 Phi Coefficient                       0.1639
+                                 Contingency Coefficient               0.1617
+                                 Cramer's V                            0.1639
+
+                                  WARNING: 50% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                  Sample Size = 94.409
+
+                                  Distribution des doctorants par tranche de 10 années                                 2
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                The UNIVARIATE Procedure
+                                    Variable:  agea  (Âge par tranche de 10 années)
+                                                   Freq:  Ponderation
+
+                                                        Moments
+
+                            N                       37909    Sum Weights              37909
+                            Mean               57.6169511    Sum Observations       2184201
+                            Std Deviation      23.5925278    Variance            556.607369
+                            Skewness                    .    Kurtosis                     .
+                            Uncorrected SS      146947431    Corrected SS        21100428.7
+                            Coeff Variation    40.9471993    Std Error Mean               .
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     57.61695     Std Deviation           23.59253
+                                 Median   66.00000     Variance               556.60737
+                                 Mode     27.00000     Range                   58.00000
+                                                       Interquartile Range     56.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                   Test           -Statistic-    -----p Value------
+
+                                   Student's t    t         .    Pr > |t|         .
+                                   Sign           M   18954.5    Pr >= |M|   <.0001
+                                   Signed Rank    S359282547.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max            85
+                                                 99%                 85
+                                                 95%                 85
+                                                 90%                 85
+                                                 75% Q3              83
+                                                 50% Median          66
+                                                 25% Q1              27
+                                                 10%                 27
+                                                 5%                  27
+                                                 1%                  27
+                                                 0% Min              27
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             27        1           27        1
+                                             43        4           43        4
+                                             66        3           66        3
+                                             83        5           83        5
+                                             85        2           85        2
+
+Mesure de l’association entre le niveau d’études et le fait d’avoir déjà vécuen couple sans être marié ou non pour les 3
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                   The FREQ Procedure
+
+                                             Table of edperso by avacouple
+
+                                          edperso     avacouple
+
+                                          Frequency |
+                                          Percent   |
+                                          Row Pct   |
+                                          Col Pct   |Déjà véc|Jamais v|  Total
+                                                    |u en cou|écu en c|
+                                                    |ple sans|ouple sa|
+                                                    | être ma|ns être |
+                                                    |rié     |marié   |
+                                          ----------+--------+--------+
+                                              Brevet|  4.399 | 11.443 | 15.842
+                                                    |   4.66 |  12.12 |  16.78
+                                                    |  27.77 |  72.23 |
+                                                    |  11.74 |  20.10 |
+                                          ----------+--------+--------+
+                                             BAC    |  10.41 |  9.336 | 19.746
+                                                    |  11.03 |   9.89 |  20.92
+                                                    |  52.72 |  47.28 |
+                                                    |  27.77 |  16.40 |
+                                          ----------+--------+--------+
+                                            Licence |  9.241 |  26.62 | 35.861
+                                                    |   9.79 |  28.20 |  37.98
+                                                    |  25.77 |  74.23 |
+                                                    |  24.66 |  46.76 |
+                                          ----------+--------+--------+
+                                           Master   | 12.385 |  6.797 | 19.182
+                                                    |  13.12 |   7.20 |  20.32
+                                                    |  64.57 |  35.43 |
+                                                    |  33.04 |  11.94 |
+                                          ----------+--------+--------+
+                                          Doctorat  |  1.045 |  2.733 |  3.778
+                                                    |   1.11 |   2.89 |   4.00
+                                                    |  27.66 |  72.34 |
+                                                    |   2.79 |   4.80 |
+                                          ----------+--------+--------+
+                                          Total        37.48   56.929   94.409
+                                                       39.70    60.30   100.00
+
+
+                                      Statistics for Table of edperso by avacouple
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     10.4308    0.0338
+                                 Likelihood Ratio Chi-Square    4     10.4881    0.0330
+                                 Mantel-Haenszel Chi-Square     1      0.9574    0.3278
+                                 Phi Coefficient                       0.3324
+                                 Contingency Coefficient               0.3154
+                                 Cramer's V                            0.3324
+
+                                                  Sample Size = 94.409
+
+Mesure de l’association entre le niveau d’études et le fait d’avoir déjà vécuen couple sans être marié ou non pour les 4
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                   The FREQ Procedure
+
+                                              Table of edperso by marital
+
+                                          edperso     marital
+
+                                          Frequency |
+                                          Percent   |
+                                          Row Pct   |
+                                          Col Pct   |Célibata|Non Céli|  Total
+                                                    |ire     |bataire |
+                                          ----------+--------+--------+
+                                              Brevet|  0.834 |  4.956 |   5.79
+                                                    |   1.71 |  10.18 |  11.90
+                                                    |  14.40 |  85.60 |
+                                                    |   7.71 |  13.09 |
+                                          ----------+--------+--------+
+                                             BAC    |  5.467 |  7.951 | 13.418
+                                                    |  11.23 |  16.34 |  27.57
+                                                    |  40.74 |  59.26 |
+                                                    |  50.51 |  21.01 |
+                                          ----------+--------+--------+
+                                            Licence |  1.336 | 14.364 |   15.7
+                                                    |   2.74 |  29.51 |  32.26
+                                                    |   8.51 |  91.49 |
+                                                    |  12.34 |  37.95 |
+                                          ----------+--------+--------+
+                                           Master   |  3.186 |  8.425 | 11.611
+                                                    |   6.55 |  17.31 |  23.86
+                                                    |  27.44 |  72.56 |
+                                                    |  29.44 |  22.26 |
+                                          ----------+--------+--------+
+                                          Doctorat  |      0 |  2.153 |  2.153
+                                                    |   0.00 |   4.42 |   4.42
+                                                    |   0.00 | 100.00 |
+                                                    |   0.00 |   5.69 |
+                                          ----------+--------+--------+
+                                          Total       10.823   37.849   48.672
+                                                       22.24    77.76   100.00
+
+                                       Statistics for Table of edperso by marital
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      5.3715    0.2513
+                                 Likelihood Ratio Chi-Square    4      5.8853    0.2079
+                                 Mantel-Haenszel Chi-Square     1      0.3827    0.5361
+                                 Phi Coefficient                       0.3322
+                                 Contingency Coefficient               0.3153
+                                 Cramer's V                            0.3322
+
+                                  WARNING: 70% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                  Sample Size = 48.672
+
+                                           Coe fficients du tau b de Kendall     07:03 Thursday, December 31, 2026     5
+
+                                                   The CORR Procedure
+
+                                       3  Variables:  edlvdfr  edlvmdfr edlvfdfr
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev      Median     Minimum     Maximum
+
+                     edlvdfr         90    13.36667     6.66106    12.00000     2.00000    25.00000
+                     edlvmdfr        90    12.37778     7.78298    12.00000     2.00000    25.00000
+                     edlvfdfr        90    12.42222     7.32393    12.00000     2.00000    25.00000
+
+
+                                     Kendall Tau b Correlation Coefficients, N = 90
+                                             Prob > |tau| under H0: Tau=0
+
+                                                  edlvdfr      edlvmdfr      edlvfdfr
+
+                                   edlvdfr        1.00000      -0.14489      -0.02888
+                                                                 0.0660        0.7131
+
+                                   edlvmdfr      -0.14489       1.00000       0.05816
+                                                   0.0660                      0.4595
+
+                                   edlvfdfr      -0.02888       0.05816       1.00000
+                                                   0.7131        0.4595
+                                           Coe fficients du tau b de Kendall     07:03 Thursday, December 31, 2026     6
+
+                                                   The CORR Procedure
+
+                                            2  Variables:  edlvdfr  edlvpdfr
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev      Median     Minimum     Maximum
+
+                     edlvdfr         90    13.36667     6.66106    12.00000     2.00000    25.00000
+                     edlvpdfr        90    13.48889     7.17556    13.00000     2.00000    26.00000
+
+
+                                     Kendall Tau b Correlation Coefficients, N = 90
+                                             Prob > |tau| under H0: Tau=0
+
+                                                         edlvdfr      edlvpdfr
+
+                                          edlvdfr        1.00000       0.04180
+                                                                        0.5954
+
+                                          edlvpdfr       0.04180       1.00000
+                                                          0.5954
+Mesure de l’association entre le niveau d’études et le fait d’avoir eu un enfantdans le ménage ou non pour les individ 7
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of edperso by enfant
+
+                                          edperso     enfant
+
+                                          Frequency |
+                                          Percent   |
+                                          Row Pct   |
+                                          Col Pct   |A déjà e|Jamais e|  Total
+                                                    |u un enf|u d'enfa|
+                                                    |ant dans|nt dans |
+                                                    | le ména|le ménag|
+                                                    |ge      |e       |
+                                          ----------+--------+--------+
+                                              Brevet|  6.838 |  9.004 | 15.842
+                                                    |   7.24 |   9.54 |  16.78
+                                                    |  43.16 |  56.84 |
+                                                    |  13.73 |  20.19 |
+                                          ----------+--------+--------+
+                                             BAC    | 11.542 |  8.204 | 19.746
+                                                    |  12.23 |   8.69 |  20.92
+                                                    |  58.45 |  41.55 |
+                                                    |  23.17 |  18.40 |
+                                          ----------+--------+--------+
+                                            Licence | 14.617 | 21.244 | 35.861
+                                                    |  15.48 |  22.50 |  37.98
+                                                    |  40.76 |  59.24 |
+                                                    |  29.34 |  47.64 |
+                                          ----------+--------+--------+
+                                           Master   | 13.673 |  5.509 | 19.182
+                                                    |  14.48 |   5.84 |  20.32
+                                                    |  71.28 |  28.72 |
+                                                    |  27.45 |  12.35 |
+                                          ----------+--------+--------+
+                                          Doctorat  |  3.143 |  0.635 |  3.778
+                                                    |   3.33 |   0.67 |   4.00
+                                                    |  83.19 |  16.81 |
+                                                    |   6.31 |   1.42 |
+                                          ----------+--------+--------+
+                                          Total       49.813   44.596   94.409
+                                                       52.76    47.24   100.00
+
+
+                                       Statistics for Table of edperso by enfant
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      6.9576    0.1381
+                                 Likelihood Ratio Chi-Square    4      7.2112    0.1251
+                                 Mantel-Haenszel Chi-Square     1      2.1597    0.1417
+                                 Phi Coefficient                       0.2715
+                                 Contingency Coefficient               0.2620
+                                 Cramer's V                            0.2715
+
+                                                  Sample Size = 94.409
+
+      Pourcentage de personne de plus de 50 ans ayant déjà eu un enfant dans leménage selon le niveau d’éducation      8
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of edperso by enfant
+
+                                          edperso     enfant
+
+                                          Frequency |
+                                          Percent   |
+                                          Row Pct   |
+                                          Col Pct   |A déjà e|Jamais e|  Total
+                                                    |u un enf|u d'enfa|
+                                                    |ant dans|nt dans |
+                                                    | le ména|le ménag|
+                                                    |ge      |e       |
+                                          ----------+--------+--------+
+                                              Brevet|  1.999 |  3.791 |   5.79
+                                                    |   4.11 |   7.79 |  11.90
+                                                    |  34.53 |  65.47 |
+                                                    |   7.25 |  17.97 |
+                                          ----------+--------+--------+
+                                             BAC    |   9.33 |  4.088 | 13.418
+                                                    |  19.17 |   8.40 |  27.57
+                                                    |  69.53 |  30.47 |
+                                                    |  33.84 |  19.37 |
+                                          ----------+--------+--------+
+                                            Licence |  8.113 |  7.587 |   15.7
+                                                    |  16.67 |  15.59 |  32.26
+                                                    |  51.68 |  48.32 |
+                                                    |  29.43 |  35.96 |
+                                          ----------+--------+--------+
+                                           Master   |  6.611 |      5 | 11.611
+                                                    |  13.58 |  10.27 |  23.86
+                                                    |  56.94 |  43.06 |
+                                                    |  23.98 |  23.70 |
+                                          ----------+--------+--------+
+                                          Doctorat  |  1.518 |  0.635 |  2.153
+                                                    |   3.12 |   1.30 |   4.42
+                                                    |  70.51 |  29.49 |
+                                                    |   5.51 |   3.01 |
+                                          ----------+--------+--------+
+                                          Total       27.571   21.101   48.672
+                                                       56.65    43.35   100.00
+
+                                       Statistics for Table of edperso by enfant
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      2.3879    0.6648
+                                 Likelihood Ratio Chi-Square    4      2.4196    0.6591
+                                 Mantel-Haenszel Chi-Square     1      0.1549    0.6939
+                                 Phi Coefficient                       0.2215
+                                 Contingency Coefficient               0.2163
+                                 Cramer's V                            0.2215
+
+                                  WARNING: 40% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                  Sample Size = 48.672
+
+Mesure de l’asociation entre le niveau d’études et nombre de personnes vivant régulièrement dans le ménage pour les in 9
+                                                                                 07:03 Thursday, December 31, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of edperso by foyer
+
+                            edperso     foyer
+
+                            Frequency |
+                            Percent   |
+                            Row Pct   |
+                            Col Pct   |1       |2       |3       |4       |5 ou plu|  Total
+                                      |        |        |        |        |s       |
+                            ----------+--------+--------+--------+--------+--------+
+                                Brevet|      0 |      0 |      0 |  3.327 |  2.619 |  5.946
+                                      |   0.00 |   0.00 |   0.00 |  11.99 |   9.44 |  21.42
+                                      |   0.00 |   0.00 |   0.00 |  55.95 |  44.05 |
+                                      |   0.00 |   0.00 |   0.00 |  82.37 |  17.27 |
+                            ----------+--------+--------+--------+--------+--------+
+                               BAC    |      0 |      0 |   1.78 |      0 |  1.462 |  3.242
+                                      |   0.00 |   0.00 |   6.41 |   0.00 |   5.27 |  11.68
+                                      |   0.00 |   0.00 |  54.90 |   0.00 |  45.10 |
+                                      |   0.00 |   0.00 |  66.87 |   0.00 |   9.64 |
+                            ----------+--------+--------+--------+--------+--------+
+                              Licence |  1.291 |  1.393 |  0.882 |  0.712 |  7.649 | 11.927
+                                      |   4.65 |   5.02 |   3.18 |   2.57 |  27.56 |  42.97
+                                      |  10.82 |  11.68 |   7.39 |   5.97 |  64.13 |
+                                      | 100.00 |  30.28 |  33.13 |  17.63 |  50.45 |
+                            ----------+--------+--------+--------+--------+--------+
+                             Master   |      0 |  3.208 |      0 |      0 |  2.852 |   6.06
+                                      |   0.00 |  11.56 |   0.00 |   0.00 |  10.28 |  21.83
+                                      |   0.00 |  52.94 |   0.00 |   0.00 |  47.06 |
+                                      |   0.00 |  69.72 |   0.00 |   0.00 |  18.81 |
+                            ----------+--------+--------+--------+--------+--------+
+                            Doctorat  |      0 |      0 |      0 |      0 |   0.58 |   0.58
+                                      |   0.00 |   0.00 |   0.00 |   0.00 |   2.09 |   2.09
+                                      |   0.00 |   0.00 |   0.00 |   0.00 | 100.00 |
+                                      |   0.00 |   0.00 |   0.00 |   0.00 |   3.83 |
+                            ----------+--------+--------+--------+--------+--------+
+                            Total        1.291    4.601    2.662    4.039   15.162   27.755
+                                          4.65    16.58     9.59    14.55    54.63   100.00
+
+                                        Statistics for Table of edperso by foyer
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    16     26.2462    0.0507
+                                 Likelihood Ratio Chi-Square   16     22.7161    0.1215
+                                 Mantel-Haenszel Chi-Square     1      0.9460    0.3307
+                                 Phi Coefficient                       0.9724
+                                 Contingency Coefficient               0.6972
+                                 Cramer's V                            0.4862
+
+                                  WARNING: 96% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                  Sample Size = 27.755
+
