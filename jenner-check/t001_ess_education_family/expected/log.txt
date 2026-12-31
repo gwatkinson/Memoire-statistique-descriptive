@@ -1,0 +1,562 @@
+1          /* mock stand-in for the ESS6 France extract that PROC IMPORT reads in the original */
+2          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+3          data ess;
+4          input idno cntry $ agea edlvdfr edlvfdfr edlvmdfr edlvpdfr marsts lvgptnea chldhhe chldhm hhmmb pspwght pweight dweight;
+5          datalines;
+97         ;
+98         run;
+
+NOTE: The data set WORK.ESS has 91 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99         /* On crée une nouvelle base ess2 dans la libraire work */
+100        DATA ess2;
+101        SET ess ( WHERE = ( cntry = "FR"));
+102        pond = pspwght * pweight * 10000;
+103        /* On crée la variable pond qui nous sera utile par la suite
+104        pour notre pondération */
+105        LABEL pond ="Ponderation";
+106        KEEP chldhhe chldhm  hhmmb marsts edlvdfr edlvfdfr edlvmdfr
+107        edlvpdfr pspwght dweight pweight pond lvgptnea agea idno;
+108        /* On garde toutes les variables utiles pour notre étude */
+109        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ESS.
+      WHERE cntry='FR';
+NOTE: The data set WORK.ESS2 has 90 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110        /*~~~~~~~~ Recodage des variables ~~~~~~~~*/
+111
+112
+113        /*On créer la variable edperso pour le niveau d'éducation personnelle
+114        pour regrouper les 26 modalités de edlvdfr en 5 modalités :
+115        Brevet, Bac, Licence, Master, Doctorat */
+116
+117        DATA ess2;
+118        SET ess2;
+119        LENGTH edperso $ 20;
+120        IF edlvdfr<=5 THEN edperso="    Brevet";
+121        ELSE IF edlvdfr <=11 THEN edperso="   BAC";
+122        ELSE IF edlvdfr <=18 THEN edperso="  Licence";
+123        ELSE IF edlvdfr <=24 THEN edperso=" Master";
+124        ELSE IF edlvdfr <=26 THEN edperso="Doctorat";
+125        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+126
+127        /*On créer la variable edpere pour le niveau d'éducation du père
+128        pour regrouper les 26 modalités de edlvdfr en 5 modalités :
+129        Brevet, Bac, Licence, Master, Doctorat */
+130
+131        DATA ess2;
+132        SET ess2;
+133        LENGTH edpere $ 20;
+134        IF edlvfdfr<=5 THEN edpere="    Brevet";
+135        ELSE IF edlvfdfr <=11 THEN edpere="   BAC";
+136        ELSE IF edlvfdfr <=18 THEN edpere="  Licence";
+137        ELSE IF edlvfdfr <=24 THEN edpere=" Master";
+138        ELSE IF edlvfdfr <=26 THEN edpere="Doctorat";
+139        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+140
+141        /*On créer la variable edmere pour le niveau d'éducation personnelle
+142        pour regrouper les 26 modalités de edlvdfr en 5 modalités :
+143        Brevet, Bac, Licence, Master, Doctorat */
+144
+145        DATA ess2;
+146        SET ess2;
+147        LENGTH edmere $ 20;
+148        IF edlvdmfr<=5 THEN edmere="    Brevet";
+149        ELSE IF edlvmdfr <=11 THEN edmere="   BAC";
+150        ELSE IF edlvmdfr <=18 THEN edmere="  Licence";
+151        ELSE IF edlvmdfr <=24 THEN edmere=" Master";
+152        ELSE IF edlvmdfr <=26 THEN edmere="Doctorat";
+153        RUN;
+NOTE: Variable edlvdmfr is uninitialized.
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      90 at 148:12
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+154
+155        /*On créer la variable edpartenaire pour le niveau d'éducation
+156        personnelle pour regrouper les 26 modalités de edlvdfr en
+157        5 modalités : Brevet, Bac, Licence, Master, Doctorat */
+158
+159        DATA ess2;
+160        SET ess2;
+161        LENGTH edpartenaire $20;
+162        IF edlvdpfr<=5 THEN edpartenaire="     Brevet";
+163        ELSE IF edlvpdfr <=11 THEN edpartenaire="    BAC";
+164        ELSE IF edlvpdfr <=18 THEN edpartenaire="   Licence";
+165        ELSE IF edlvpdfr <=24 THEN edpartenaire="  Master";
+166        ELSE IF edlvpdfr <=26 THEN edpartenaire=" Doctorat";
+167        RUN;
+NOTE: Variable edlvdpfr is uninitialized.
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      90 at 162:12
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+168
+169        /*On créer la variable marital pour la situation maritale de
+170        la personne. On regroupe les modalités de marsts pour avoir
+171        deux modalités : légalement célibataire ou non */
+172
+173        DATA ess2;
+174        SET ess2;
+175        IF marsts in (1,2,3,4,5) THEN marital="Non Célibataire";
+176        ELSE If marsts=6 THEN marital="Célibataire";
+177        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+178
+179        /*On créer la variable veccouple pour savoir si la personne a déjà
+180        vécu en couple sans être marié. On regroupe les modalités de lvgptnea
+181        pour avoir deux modalités :
+182        A déjà vécu en couple sans être marié ou non*/
+183
+184        DATA ess2;
+185        SET ess2;
+186        LENGTH veccouple $80;
+187        IF lvgptnea=1 THEN avacouple="Déjà vécu en couple sans être marié";
+188        ELSE IF lvgptnea=2 THEN avacouple="Jamais vécu en couple sans être marié";
+189        RUN;
+NOTE: Variable veccouple is uninitialized.
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+190
+191        /*On créer la variable enfant pour savoir si la personne a déjà eu un
+192        enfant dans le ménage. On regroupe les modalités de chldhhe pour avoir
+193        deux modalités : A déjà eu un enfant ou non*/
+194
+195        DATA ess2;
+196        SET ess2;
+197        LENGTH enfant $ 60;
+198        IF chldhhe=1 THEN enfant="A déjà eu un enfant dans le ménage";
+199        ELSE If chldhhe=2 THEN enfant="Jamais eu d'enfant dans le ménage";
+200        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+201
+202        /*On créer la variable foyer pour savoir le nombre de personnes
+203        vivant dans le foyer. On regroupe les modalités de hhmmb pour avoir
+204        5 modalités : 1, 2, 3, 4, 5 ou plus*/
+205
+206        DATA ess2;
+207        SET ess2;
+208        LENGTH foyer $ 15;
+209        IF hhmmb=1 THEN foyer = "1";
+210        ELSE IF hhmmb=2 THEN foyer = "2";
+211        ELSE IF hhmmb=3 THEN foyer = "3";
+212        ELSE IF hhmmb=4 THEN foyer = "4";
+213        ELSE IF hhmmb>=5 THEN foyer = "5 ou plus";
+214        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ESS2.
+NOTE: The data set WORK.ESS2 has 90 observations and 26 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+215
+216        /* On crée le format age pour regrouper l'âge des personnes sondées
+217        de plus de 20 ans en tranche de 10 années */
+218
+219        PROC FORMAT;
+220        VALUE age
+221        20<-30 = "De 20 a 30 ans"
+222        30<-40 = "De 30 a 40 ans"
+223        40<-50 = "De 40 a 50 ans"
+224        50<-60 = "De 50 a 60 ans"
+225        60<-70 = "De 60 a 70 ans"
+226        70<-80 = "De 70 a 80 ans"
+227        80<-high = "Plus de 80 ans";
+228        RUN;
+NOTE: Format AGE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+229
+230
+231        /*~~~~~~~~ Éducation et situation familiale  ~~~~~~~~*/
+232
+233
+234        /* On trace le graphique qui représente la situation maritale
+235        en fonction du niveau d'études atteint pour les plus de 26 ans */
+236
+237        PROC GCHART DATA = ess2 (WHERE = (marital ne "" AND agea >=26));
+238        /* On ne s'intéresse qu'aux individus de plus de 26 ans */
+239        TITLE "Situation maritale en fonction de l’éducation pour
+240        les individus de plus de 26 ans";
+241        AXIS1 LABEL = ("Pourcentage");
+242        AXIS2 LABEL =("Niveau d'éducation");
+243        VBAR edperso /FREQ = pond RAXIS=AXIS1 MAXIS=AXIS2
+244        /* On pondère par pond pour avoir un graphique représentatif de la
+245        population française */
+246        DISCRETE GROUP = edperso
+247        SUBGROUP = marital
+248        G100 NOZERO TYPE=PERCENT
+249        INSIDE=SUBPCT;
+250        RUN;
+251
+252        /* On réalise le test de chi-2 entre la situation maritale et
+253        le niveau d'études */
+254        PROC FREQ DATA =ess2
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.28 seconds
+      
+
+255        (WHERE = (marital NE "" AND edperso NE "" AND agea >=26));
+256        TITLE "Mesure de l’association entre le niveau d’études et
+257        le statut marital pour lesindividus de plus de 26 ans";
+258        TABLES edperso*marital / CHISQ;
+259        WEIGHT pspwght;
+260        /* On veille à utiliser pspwght pour vérifier si l'échantillon peut
+261        permettre de rejeter l'hypothèse d'indépendance */
+262        RUN;
+NOTE: There were 87 observations read from the data set WORK.ESS2.
+      WHERE (marital not = ' ') and (edperso not = ' ') and (agea>=26);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+263
+264
+265        /* On réalise l'histogramme qui représente la distribution de docteurs
+266        par rapport à des tranches d'âge de 10 années */
+267
+268        PROC UNIVARIATE DATA = ess2 (WHERE= (edperso="Doctorat")) VARDEF=WGT;
+269        TITLE "Distribution des doctorants par tranche de 10 années";
+270        VAR agea;
+271        HISTOGRAM/MIDPOINTS = 20 TO 90  BY 10;
+272        FREQ pond;
+273        LABEL agea = "Âge par tranche de 10 années";
+274        RUN;
+NOTE: There were 5 observations read from the data set WORK.ESS2.
+      WHERE edperso='Doctorat';
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+275
+276        /* On trace le graphique qui représente si la personne a déjà vécu en
+277        couple en fonction du niveau d'études atteint pour les plus de 26 ans */
+278
+279        PROC GCHART DATA = ess2 (WHERE = (avacouple NE "" AND agea >=26));
+280        /* On ne s'intéresse qu'aux individus de plus de 26 ans */
+281        TITLE " Pourcentage de personne ayant déjà vécu en couple
+282        sans être marié ou nonen fonction de l’éducation pour les
+283        individus de plus de 26 ans";
+284        AXIS1 LABEL = ("Pourcentage");
+285        AXIS2 LABEL =("Niveau d'éducation");
+286        VBAR edperso /FREQ = pond RAXIS=axis1 MAXIS=axis2
+287        /*On pondère par pond pour avoir un graphique représentatif
+288        de la population française*/
+289        DISCRETE  GROUP = edperso
+290        SUBGROUP = avacouple
+291        G100 NOZERO TYPE=PERCENT
+292        INSIDE=SUBPCT;
+293        RUN;
+294
+295        /* On réalise le test de chi-2 entre le fait que la personne a déjà
+296        vécu en couple et le niveau d'études */
+297
+298        PROC FREQ DATA =ess2
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.30 seconds
+      
+
+299        (WHERE = (avacouple NE "" AND edperso NE "" AND agea >=26));
+300        TITLE " Mesure de l’association entre le niveau d’études et
+301        le fait d’avoir déjà vécuen couple sans être marié ou non
+302        pour les individus de plus de 26 ans";
+303        TABLES edperso*avacouple /CHISQ ;
+304        WEIGHT pspwght;
+305        /* On veille à utiliser pspwght pour vérifier si l'échantillon peut
+306        permettre de rejeter l'hypothèse d'indépendance */
+307        RUN;
+NOTE: There were 87 observations read from the data set WORK.ESS2.
+      WHERE (avacouple not = ' ') and (edperso not = ' ') and (agea>=26);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+308        RUN;
+309
+310        /* On trace le graphique qui représente la situation maritale en fonction
+311        du niveau d'études atteint pour les plus de 50 ans */
+312
+313        PROC GCHART DATA = ess2 (WHERE = (marital ne "" AND agea >=50));
+314        /* On ne s'intéresse qu'aux individus de plus de 50 ans */
+315        TITLE " Situation maritale en fonction de l’éducation pour
+316        les individus de plus de 50 ans";
+317        AXIS1 LABEL = ("Pourcentage");
+318        AXIS2 LABEL =("Niveau d'éducation");
+319        VBAR edperso /FREQ = pond RAXIS=AXIS1 MAXIS=AXIS2
+320        /* On pondère par pond pour avoir un graphique représentatif
+321        de la population française */
+322        DISCRETE GROUP = edperso
+323        SUBGROUP = marital
+324        G100 NOZERO TYPE=PERCENT
+325        INSIDE=SUBPCT;
+326        RUN;
+327
+328        /*On réalise le test de chi-2 entre le fait que la personne
+329        a déjà vécu en couple et le niveau d'études*/
+330
+331        PROC FREQ DATA =ess2
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+332        (WHERE = (avacouple NE "" AND edperso NE "" AND agea >=50));
+333        TITLE "Mesure de l’association entre le niveau d’études et
+334        le fait d’avoir déjà vécuen couple sans être marié ou non
+335        pour les individus de plus de 50 ans";
+336        TABLES edperso*marital / CHISQ ;
+337        WEIGHT pspwght;
+338        /* On veille à utiliser pspwght pour vérifier si l'échantillon
+339        peut permettre de rejeter l'hypothèse d'indépendance */
+340        RUN;
+NOTE: There were 47 observations read from the data set WORK.ESS2.
+      WHERE (avacouple not = ' ') and (edperso not = ' ') and (agea>=50);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+341
+342
+343
+344        /*~~~ Homogamie et reproduction sociale sous le spectre de l’éducation ~~~*/
+345
+346        /*On réalise le tableau de corrélation de Kendall
+347        entre edlvdfr, edlvmdfr, edlvfdfr.
+348        Ces variables représentent éducation personelle,
+349        celle du père et celle de la mère */
+350
+351        PROC CORR DATA = ess2 (WHERE =(edlvdfr <5000 AND edlvdfr NE .
+352        AND edlvmdfr<5000 AND edlvmdfr NE . AND edlvfdfr <5000 AND edlvfdfr NE .
+353        AND edlvpdfr <5000 AND edlvpdfr NE .)) KENDALL;
+354        /*On inclue dans les conditions l'éducation du partenaire pour avoir le
+355        même échantillon et comparer avec le tableau de corrélation ci-après */
+356        TITLE "Coefficients du tau b de Kendall";
+357        VAR edlvdfr edlvmdfr edlvfdfr;
+358        RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+359
+360        /*On réalise le tableau de corrélation de Kendall
+361        entre edlvdfr, edlvmdfr, edlvfdfr.
+362        Ces variables représentent éducation personelle et celle du partenaire */
+363
+364        PROC CORR DATA = ess2 (WHERE =(edlvdfr <5000 and edlvdfr NE .
+365        AND edlvmdfr<5000 and edlvmdfr NE . AND edlvfdfr <5000 AND edlvfdfr NE .
+366        AND edlvpdfr <5000 and edlvpdfr NE .)) KENDALL;
+367        TITLE "Coefficients du tau b de Kendall";
+368        VAR edlvdfr edlvpdfr;
+369        RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+370
+371
+372        /*~~~~~~~~ Propension à fonder un foyer  ~~~~~~~~*/
+373
+374        /* On trace le graphique qui représente le fait d'avoir eu un enfant dans
+375        le ménageen fonction du niveau d'études atteint pour les plus de 26 ans */
+376
+377        PROC GCHART DATA = ess2 (WHERE = (enfant NE "" AND agea >=26));
+378        /* On ne s'intéresse qu'aux individus de plus de 26 ans */
+379        TITLE "Pourcentage de personne de plus de 26 ans ayant déjà eu
+380        un enfant dans le ménage selon le niveau d’éducation";
+381        AXIS1 LABEL = ("Pourcentage");
+382        AXIS2 LABEL =("Niveau d'éducation");
+383        VBAR edperso /FREQ = pond RAXIS=AXIS1 MAXIS=AXIS2
+384        /* On pondère par pond pour avoir un graphique représentatif
+385        de la population française */
+386        DISCRETE GROUP = edperso
+387        SUBGROUP = enfant
+388        G100 NOZERO TYPE=PERCENT
+389        INSIDE=SUBPCT;
+390        RUN;
+391
+392        /* On réalise le test de chi-2 entre le fait d'avoir eu un enfant
+393        dans le ménage et le niveau d'études pour les plus de 26 ans */
+394
+395        PROC FREQ DATA =ess2
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.29 seconds
+      
+
+396        (WHERE = (enfant NE "" AND edperso NE "" AND agea >=26));
+397        TABLES edperso*enfant /CHISQ ;
+398        WEIGHT pspwght;
+399        TITLE "Mesure de l’association entre le niveau d’études et
+400        le fait d’avoir eu un enfantdans le ménage ou non pour les
+401        individus de plus de 26 ans";
+402        /* On veille à utiliser pspwght pour vérifier si l'échantillon
+403        peut permettre de rejeter l'hypothèse d'indépendance */
+404        RUN;
+NOTE: There were 87 observations read from the data set WORK.ESS2.
+      WHERE (enfant not = ' ') and (edperso not = ' ') and (agea>=26);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+405
+406        /* On trace le graphique qui représente le fait d'avoir eu un enfant dans
+407        le ménage en fonction du niveau d'études atteint pour les plus de 50 ans*/
+408
+409        PROC GCHART DATA = ess2 (WHERE = (enfant NE "" AND agea >=50));
+410        /* On ne s'intéresse qu'aux individus de plus de 50 ans */
+411        TITLE "Pourcentage de personne de plus de 50 ans ayant déjà
+412        eu un enfant dans leménage selon le niveau d’éducation";
+413        AXIS1 LABEL = ("Pourcentage");
+414        AXIS2 LABEL =("Niveau d'éducation");
+415        VBAR edperso /FREQ = pond RAXIS=AXIS1 MAXIS=AXIS2
+416        /* On pondère par pond pour avoir un graphique représentatif
+417        de la population française */
+418        DISCRETE GROUP = edperso
+419        SUBGROUP = enfant
+420        G100 NOZERO TYPE=PERCENT
+421        INSIDE=SUBPCT;
+422        RUN;
+423
+424        /* On réalise le test de chi-2 entre le fait d'avoir eu un enfant
+425        dans le ménage et le niveau d'études pour les plus de 50 ans */
+426
+427        PROC FREQ DATA =ess2
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+428        (WHERE = (enfant NE "" AND edperso NE "" AND agea >=50));
+429        TABLES edperso*enfant /CHISQ ;
+430        /* On veille à utiliser pspwght pour vérifier si l'échantillon
+431        peut permettre de rejeter l'hypothèse d'indépendance */
+432        WEIGHT pspwght;
+433        RUN;
+NOTE: There were 47 observations read from the data set WORK.ESS2.
+      WHERE (enfant not = ' ') and (edperso not = ' ') and (agea>=50);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+434
+435        /* On trace le graphique qui représente le nombre de personnes
+436        dans le foyer en fonction du niveau d'études atteint pour
+437        les personnes entre 36 et 52 ans */
+438
+439        PROC GCHART DATA = ess2
+440        (WHERE = (foyer NE "" AND edperso ne "" AND agea>=36 and agea<=52));
+441        /* On ne s'intéresse qu'aux individus entre 36 et 52 ans */
+442        TITLE "Nombre de personnes vivant régulièrement dans le ménage
+443        selon le niveaud’éducation pour les individus de 36 à 52 ans";
+444        AXIS1 LABEL = ("Pourcentage");
+445        AXIS2 LABEL =("Niveau d'éducation");
+446        VBAR edperso /FREQ = pond RAXIS=AXIS1 MAXIS=AXIS2
+447        /* On pondère par pond pour avoir un graphique représentatif
+448        de la population française */
+449        DISCRETE GROUP = edperso
+450        SUBGROUP = foyer
+451        G100 NOZERO TYPE=PERCENT
+452        INSIDE=SUBPCT;
+453        RUN;
+454
+455        /* On réalise le test de chi-2 entre le nombre de personnes dans
+456        le ménage et le niveau d'études pour les personnes
+457        entre 36 et 52 ans */
+458
+459        PROC FREQ DATA =ess2
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+460        (WHERE = (foyer NE "" AND edperso NE "" AND agea>=36 AND agea<=52));
+461        TITLE "Mesure de l’asociation entre le niveau d’études et nombre de
+462        personnes vivant régulièrement dans le ménage pour les individus
+463        de 36 à 52 ans";
+464        TABLES edperso*foyer /CHISQ;
+465        WEIGHT pspwght;
+466        RUN;
+NOTE: There were 26 observations read from the data set WORK.ESS2.
+      WHERE (foyer not = ' ') and (edperso not = ' ') and (agea>=36 and agea<=52);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
